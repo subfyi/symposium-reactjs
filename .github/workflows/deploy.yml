@@ -89,7 +89,7 @@ jobs:
       - name: Install dependencies
         run: |
           set -euo pipefail
-          bun install --no-save
+          bun install --frozen-lockfile
 
       - name: Build admin
         run: |

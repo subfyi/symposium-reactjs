@@ -1,9 +1,8 @@
 import React from 'react';
 import {Menu, MenuGroup, Sidebar} from 'react-admin-base-tabler';
 import {useUser} from "./components/UserProvider";
-import {injectIntl} from 'react-intl';
 
-export default injectIntl(function MenuSidebar() {
+export default function MenuSidebar() {
     const user = useUser();
 
     return <Sidebar>
@@ -48,4 +47,4 @@ export default injectIntl(function MenuSidebar() {
             </MenuGroup>
         }
     </Sidebar>;
-});
+}
