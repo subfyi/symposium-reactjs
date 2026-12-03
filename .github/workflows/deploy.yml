@@ -10,6 +10,18 @@ env:
   VITE_CLIENT_SECRET: symposium-admin
 
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Semantic version to build'
+        required: true
+        default: '0.1.0-robinsoft.1'
+        type: string
+      deploy:
+        description: 'Deploy the build to iseser'
+        required: true
+        default: false
+        type: boolean
   push:
     tags:
       - "v*"
@@ -28,6 +40,7 @@ jobs:
       run:
         shell: bash
     env:
+      DEPLOY_ENABLED: ${{ github.event_name == 'push' || inputs.deploy }}
       DEPLOY_SSH_TARGET: ${{ secrets.DEPLOY_SSH_TARGET }}
       DEPLOY_SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
     steps:
@@ -42,6 +55,7 @@ jobs:
           bun-version: '1.4.5'
 
       - name: Configure deployment SSH identity
+        if: ${{ github.event_name == 'push' || inputs.deploy }}
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
@@ -53,14 +67,16 @@ jobs:
 
       - name: Validate deployment configuration and tag
         env:
-          RELEASE_REF: ${{ github.ref }}
+          RELEASE_REF: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/v{0}', inputs.version) || github.ref }}
         run: |
           set -euo pipefail
           for tool in bun jq tar ssh ssh-keygen; do command -v "$tool" >/dev/null; done
           [[ "$RELEASE_REF" =~ ^refs/tags/v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?)$ ]] || { echo 'Expected a v-prefixed semantic version tag' >&2; exit 1; }
           VERSION="${BASH_REMATCH[1]}"
-          [[ "$DEPLOY_SSH_TARGET" =~ ^[a-z_][a-z0-9_-]*@[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || { echo 'Set DEPLOY_SSH_TARGET to a verified user@hostname' >&2; exit 1; }
-          [[ -n "$DEPLOY_SSH_KNOWN_HOSTS" ]] || { echo 'Set DEPLOY_SSH_KNOWN_HOSTS to independently verified host keys' >&2; exit 1; }
+          if [[ "$DEPLOY_ENABLED" == true ]]; then
+            [[ "$DEPLOY_SSH_TARGET" =~ ^[a-z_][a-z0-9_-]*@[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || { echo 'Set DEPLOY_SSH_TARGET to a verified user@hostname' >&2; exit 1; }
+            [[ -n "$DEPLOY_SSH_KNOWN_HOSTS" ]] || { echo 'Set DEPLOY_SSH_KNOWN_HOSTS to independently verified host keys' >&2; exit 1; }
+          fi
           [[ "$VITE_ENDPOINT" == https://*/api ]] || { echo 'API endpoint must retain /api' >&2; exit 1; }
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
@@ -84,6 +100,7 @@ jobs:
           test -d dist/assets
 
       - name: Deploy admin
+        if: ${{ github.event_name == 'push' || inputs.deploy }}
         run: |
           set -euo pipefail
           known_hosts="$(mktemp)"
@@ -96,6 +113,7 @@ jobs:
 
 
       - name: Verify deployed application
+        if: ${{ github.event_name == 'push' || inputs.deploy }}
         run: |
           set -euo pipefail
           known_hosts="$(mktemp)"
