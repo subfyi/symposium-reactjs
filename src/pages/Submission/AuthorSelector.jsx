@@ -6,13 +6,14 @@ import {MultiValue} from 'react-admin-base';
 import {ValueValidator} from 'react-admin-base-bootstrap/lib/esm/Components/Validator'
 import {useUser} from "../../components/UserProvider";
 
-export default function AuthorSelector({value, onChange}) {
+export default function AuthorSelector({value, onChange, disabled = false}) {
     const onChangeOriginal = onChange;
     const user = useUser();
 
     return <>
         <ValueValidator name="authors" type="required" value={(value || []).length ? 'a' : ''}>
-            <table className="table tablo">
+            <div className="table-responsive symposium-author-table" role="region" aria-label="Paper authors" tabIndex={0}>
+            <table className="table tablo mb-0">
                 <thead>
                 <tr>
                     <th style={{width: '5%'}}>#</th>
@@ -29,7 +30,14 @@ export default function AuthorSelector({value, onChange}) {
                     {
                         (author, onChange, index) => <>
                             <tr>
-                                <td rowSpan="2">{index + 1}</td>
+                                <td rowSpan="2">{index + 1}
+                                    <div className="d-flex gap-1 mt-1">
+                                        <Button type="button" size="sm" outline disabled={disabled || index === 0} title="Move author up" aria-label="Move author up"
+                                            onClick={() => { const next = [...value]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChangeOriginal(next); }}><i className="fa fa-arrow-up"/></Button>
+                                        <Button type="button" size="sm" outline disabled={disabled || index === value.length - 1} title="Move author down" aria-label="Move author down"
+                                            onClick={() => { const next = [...value]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; onChangeOriginal(next); }}><i className="fa fa-arrow-down"/></Button>
+                                    </div>
+                                </td>
                                 <td>
                                     <Validator name="author.email" type="required">
                                         <AuthorSelect
@@ -38,7 +46,7 @@ export default function AuthorSelector({value, onChange}) {
                                                 last_name: author.last_name,
                                                 email: author.email
                                             }) || null}
-                                            disabled={!(user.role >= 1)}
+                                            disabled={disabled || !(user.role >= 1)}
 
                                             onChange={value => {
                                                 const updateObj = {};
@@ -57,14 +65,14 @@ export default function AuthorSelector({value, onChange}) {
                                 <td>
                                     <Validator name="author.first_name" type="required">
                                         <Input type="text"
-                                               disabled={!(user.role >= 1)}
+                                               disabled={disabled || !(user.role >= 1)}
                                                value={author.first_name || ''} onChange={a => onChange({...author, first_name: a.currentTarget.value})}/>
                                     </Validator>
                                 </td>
                                 <td>
                                     <Validator name="author.last_name" type="required">
                                         <Input type="text"
-                                               disabled={!(user.role >= 1)}
+                                               disabled={disabled || !(user.role >= 1)}
                                                value={author.last_name || ''} onChange={a => onChange({...author, last_name: a.currentTarget.value})}/>
                                     </Validator>
                                 </td>
@@ -74,7 +82,7 @@ export default function AuthorSelector({value, onChange}) {
                                             id={'correspond' + index}
                                             type="radio"
                                             checked={!!author.correspond}
-                                            disabled={!(user.role >= 1)}
+                                            disabled={disabled || !(user.role >= 1)}
                                             onChange={_ => {
                                                 onChangeOriginal(value.map(old => old === author ? {
                                                     ...old,
@@ -93,7 +101,7 @@ export default function AuthorSelector({value, onChange}) {
                                             id={'presenter' + index}
                                             type="radio"
                                             checked={!!author.presenter}
-                                            disabled={!(user.role >= 1)}
+                                            disabled={disabled || !(user.role >= 1)}
                                             onChange={_ => {
                                                 onChangeOriginal(value.map(old => old === author ? {
                                                     ...old,
@@ -107,7 +115,7 @@ export default function AuthorSelector({value, onChange}) {
                                     </ValueValidator>
                                 </td>
                                 <td rowSpan="2">
-                                    <Button size="sm" outline color="danger"
+                                    <Button type="button" size="sm" outline color="danger" disabled={disabled} title="Remove author" aria-label="Remove author"
                                             onClick={() => onChange(null)}>
                                         <i className="fa fa-trash"/>
                                     </Button>
@@ -117,7 +125,7 @@ export default function AuthorSelector({value, onChange}) {
                                 <td colSpan="5">
                                     <Validator name="author.adress" type="required">
                                         <Input placeholder="Affiliation Adress" type="text"
-                                               disabled={!(user.role >= 1)}
+                                               disabled={disabled || !(user.role >= 1)}
                                                value={author.adress || ''} onChange={a => onChange({...author, adress: a.currentTarget.value})}/>
                                     </Validator>
                                 </td>
@@ -128,13 +136,14 @@ export default function AuthorSelector({value, onChange}) {
 
                 </tbody>
             </table>
+            </div>
         </ValueValidator>
         <CardFooter>
             <Row>
                 <Col md="3"/>
                 <Col md="6">
-                    <Button color="primary"
-                            disabled={!(user.role >= 1)}
+                    <Button type="button" color="primary"
+                            disabled={disabled || !(user.role >= 1)}
                             block onClick={a => onChange((value || []).concat([{presenter: false, correspond: false}]))}>Add Author</Button>
                 </Col>
             </Row>

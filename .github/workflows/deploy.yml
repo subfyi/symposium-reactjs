@@ -1,0 +1,104 @@
+name: "Deploy Admin"
+
+env:
+  VITE_ENDPOINT: https://iseser.com/api
+  VITE_HOME_URL: https://iseser.com
+  VITE_ADMIN_URL: https://iseser.com/portal
+  VITE_APP_ID: iseser
+  VITE_APP_NAME: ISESER
+  VITE_CLIENT_ID: symposium-admin
+  VITE_CLIENT_SECRET: symposium-admin
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iseser-deploy
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEPLOY_SSH_TARGET: ${{ secrets.DEPLOY_SSH_TARGET }}
+      DEPLOY_SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
+    steps:
+      - name: Checkout the project
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+
+      - name: Configure deployment SSH identity
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          ssh-keygen -y -f ~/.ssh/id_ed25519 >/dev/null
+
+      - name: Validate deployment configuration and tag
+        env:
+          RELEASE_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          for tool in bun jq tar ssh ssh-keygen; do command -v "$tool" >/dev/null; done
+          [[ "$RELEASE_REF" =~ ^refs/tags/v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?)$ ]] || { echo 'Expected a v-prefixed semantic version tag' >&2; exit 1; }
+          VERSION="${BASH_REMATCH[1]}"
+          [[ "$DEPLOY_SSH_TARGET" =~ ^[a-z_][a-z0-9_-]*@[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || { echo 'Set DEPLOY_SSH_TARGET to a verified user@hostname' >&2; exit 1; }
+          [[ -n "$DEPLOY_SSH_KNOWN_HOSTS" ]] || { echo 'Set DEPLOY_SSH_KNOWN_HOSTS to independently verified host keys' >&2; exit 1; }
+          [[ "$VITE_ENDPOINT" == https://*/api ]] || { echo 'API endpoint must retain /api' >&2; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Update package.json version
+        run: |
+          set -euo pipefail
+          jq --arg v "$VERSION" '.version = $v' package.json > package.json.tmp
+          mv package.json.tmp package.json
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          bun install --no-save
+
+      - name: Build admin
+        run: |
+          set -euo pipefail
+          bun test tests/api.test.mjs
+          bun --bun run build -- --base=/portal/
+          test -s dist/index.html
+          test -d dist/assets
+
+      - name: Deploy admin
+        run: |
+          set -euo pipefail
+          known_hosts="$(mktemp)"
+          trap 'rm -f "$known_hosts"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KNOWN_HOSTS" > "$known_hosts"
+          ssh-keygen -F "${DEPLOY_SSH_TARGET#*@}" -f "$known_hosts" >/dev/null
+          ssh_options=(-o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$known_hosts" -o ConnectTimeout=15)
+          ssh "${ssh_options[@]}" "$DEPLOY_SSH_TARGET" 'command -v deploy-app >/dev/null'
+          tar -cf - -C ./dist . | ssh "${ssh_options[@]}" "$DEPLOY_SSH_TARGET" "deploy-app portal '$VERSION'"
+
+
+      - name: Verify deployed application
+        run: |
+          set -euo pipefail
+          known_hosts="$(mktemp)"
+          trap 'rm -f "$known_hosts"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KNOWN_HOSTS" > "$known_hosts"
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$known_hosts" -o ConnectTimeout=15 "$DEPLOY_SSH_TARGET" 'test -s /home/iseser/portal/index.html'

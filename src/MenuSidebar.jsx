@@ -1,5 +1,5 @@
 import React from 'react';
-import {Menu, MenuGroup, Sidebar} from 'react-admin-base-falcon';
+import {Menu, MenuGroup, Sidebar} from 'react-admin-base-tabler';
 import {useUser} from "./components/UserProvider";
 import {injectIntl} from 'react-intl';
 
@@ -11,8 +11,7 @@ export default injectIntl(function MenuSidebar() {
             <Menu title="Home Site" to="https://iseser.com/" icon="fas fa-home"/>
         </MenuGroup>
         {user.role >= 1 && <MenuGroup title="Submission">
-            {user.role >= 8 &&
-                <Menu title={"Send Paper"} to={import.meta.env.VITE_ENDLOCAL + "/submission/create"} icon="fas fa-book-open"/>}
+            <Menu title={"Send Paper"} to="/submission/create" icon="fas fa-book-open"/>
             {user.role >= 1 && <Menu title={"My Paper"} to="/submission" icon="fas fa-book-reader"/>}
             {user.role >= 8 && <Menu title={"Deleted"} to="/submission/deleted" icon="fas fa-trash-alt"/>}
         </MenuGroup>}
@@ -27,7 +26,12 @@ export default injectIntl(function MenuSidebar() {
             <MenuGroup title="Settings">
                 {user.role >= 8 && <Menu title="Users" to="/user" icon="fas fa-users"/>}
                 {user.role >= 8 && <Menu title={"Roles"} to="/roles" icon="fas fa-magic"/>}
+                {user.role >= 8 && <Menu title="Languages" to="/language" icon="fas fa-language"/>}
+                {user.role >= 8 && <Menu title="Presentation Types" to="/typepresentation" icon="fas fa-list"/>}
+                {user.role >= 8 && <Menu title="Publish Types" to="/typepublish" icon="fas fa-book"/>}
+                {user.role >= 8 && <Menu title="Topics" to="/typetopic" icon="fas fa-tags"/>}
                 {user.role >= 1 && <Menu title={"Profile"} to="/profile" icon="fas fa-user"/>}
+                <Menu title="Notifications" to="/notifications" icon="fas fa-bell"/>
             </MenuGroup>
         }
 

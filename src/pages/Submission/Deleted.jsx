@@ -1,6 +1,6 @@
 import React, {useCallback} from 'react';
 import {Actions, ActionsColumn, BootstrapDataTable, Column, ExcelExportButton, IdColumn, useDataTableContext} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from "react-admin-base-falcon";
+import {Breadcrumb} from "react-admin-base-tabler";
 import {Button, Card, CardBody, FormGroup} from "reactstrap";
 import FileDownload from "../../components/FileDownload";
 import {useAuth} from "react-admin-base";
@@ -12,7 +12,7 @@ export function RestoreButton({url}) {
 
     const handleRestore = useCallback(async function (e) {
         e.preventDefault();
-        await api.tokenized.get(url);
+        await api.tokenized.post(url);
         setParams({});
     }, [api, url, setParams]);
 
@@ -36,7 +36,7 @@ export default function List() {
         <Card>
             <CardBody>
                 <BootstrapDataTable
-                    url="/api/submission?year=2023&pap_status=3"
+                    url="/submission?pap_status=3"
                 >
                     <thead>
                     <tr>
@@ -87,7 +87,7 @@ export default function List() {
                                 </td>
                                 <RestoreableActions
                                     edit={"/submission/" + row.id + "/edit"}
-                                    restore_url={"/api/submission/" + row.id + "/restore"}
+                                    restore_url={"/submission/" + row.id + "/restore"}
                                 />
                             </tr>;
                         }

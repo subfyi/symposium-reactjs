@@ -1,7 +1,7 @@
 import React from 'react';
 import {Route, Routes} from "react-router-dom";
 import {Actions, ActionsColumn, BootstrapDataTable, Column, ExcelExportButton, IdColumn, useDataTableContext} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from "react-admin-base-falcon";
+import {Breadcrumb} from "react-admin-base-tabler";
 import {Col} from "reactstrap";
 import FileDownload from "../../components/FileDownload";
 import {useUser} from "../../components/UserProvider";
@@ -11,7 +11,6 @@ import {FormattedDate} from "react-intl";
 
 const params = {
     itemPerPage: 50,
-    year: 2023,
     sort: 'id',
     desc: true
 };
@@ -22,7 +21,7 @@ function YearFilter() {
     return <Col>
         <YearSelect
             value={params.year && {title_year: params.year}}
-            onChange={a => setParams({year: a.title_year})}
+            onChange={a => setParams({year: a?.title_year || null})}
         />
     </Col>
 }
@@ -44,7 +43,7 @@ export default function Posts() {
             }
         >
             <BootstrapDataTable
-                url="/api/submission"
+                url="/submission"
                 defaultParams={params}
             >
                 <thead>
@@ -91,7 +90,7 @@ export default function Posts() {
                             </td>
                             <Actions
                                 edit={"/submission/" + row.id + "/edit"}
-                                del={user.role >= 8 && ("/api/submission/" + row.id)}
+                                del={user.role >= 8 && ("/submission/" + row.id)}
                             />
                         </tr>;
                     }

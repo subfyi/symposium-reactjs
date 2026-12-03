@@ -1,6 +1,6 @@
 import React from 'react';
 import {Actions, ActionsColumn, Column, CRUD, IdColumn} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from "react-admin-base-falcon";
+import {Breadcrumb} from "react-admin-base-tabler";
 import RoleEntity from "./RoleEntity";
 
 export default function Roles() {
@@ -14,7 +14,7 @@ export default function Roles() {
             ]
         }
     >
-        <CRUD url="/api/roles" Component={RoleEntity}>
+        <CRUD url="/roles" Component={RoleEntity}>
             <thead>
             <tr>
                 <IdColumn/>
@@ -29,7 +29,7 @@ export default function Roles() {
                     <td>{row.name}</td>
                     <Actions
                         edit={`/roles/${row.id}/edit`}
-                        del={`/api/roles/${row.id}`}
+                        del={`/roles/${row.id}`}
                     />
                 </tr>
             }

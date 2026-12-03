@@ -1,9 +1,9 @@
 import React, {useCallback, useReducer, useState} from 'react';
-import {Alert, Card, CardBody, Col, Form, FormGroup, Input, Label, Row} from 'reactstrap';
+import {Alert, Col, Form, FormGroup, Input, Label, Row} from 'reactstrap';
 import {useAuth, ValidatorProvider} from 'react-admin-base';
 import {LoadingButton, Validator} from "react-admin-base-bootstrap";
 import {FormattedMessage} from "react-intl";
-import Layout from "react-admin-base-falcon/lib/esm/Auth/Layout";
+import {AuthLayout} from 'react-admin-base-tabler';
 
 export default function Register() {
     const [api] = useAuth();
@@ -24,7 +24,7 @@ export default function Register() {
         setError(null);
         setLoading(true);
         try {
-            await api.free.post('/api/register', data);
+            await api.free.post('/register', data);
             await api.log_in(data.email, data.password);
         } catch (e) {
             setError(e);
@@ -33,11 +33,8 @@ export default function Register() {
         }
     }, [api, data, setError, loading]);
 
-    return <Layout>
-        <p className="text-center mb-4">Register</p>
-
-        <Card>
-            <CardBody>
+    return <AuthLayout>
+        <h2 className="h3 text-center mb-4">Register</h2>
                 <ValidatorProvider>
                     <Form onSubmit={handleSubmit}>
                         <Row>
@@ -84,9 +81,11 @@ export default function Register() {
                         </FormGroup>
                         <FormGroup>
                             <Label><FormattedMessage id="PASSWORD"/></Label>
-                            <Validator type="required">
+                            <Validator type="required|minLength:12">
                                 <Input
                                     type="password"
+                                    minLength={12}
+                                    maxLength={256}
                                     value={data.password || ''}
                                     onChange={a => setData({password: a.currentTarget.value})}
                                     disabled={loading}
@@ -112,7 +111,5 @@ export default function Register() {
                         </div>
                     </Form>
                 </ValidatorProvider>
-            </CardBody>
-        </Card>
-    </Layout>;
+    </AuthLayout>;
 }

@@ -1,6 +1,6 @@
 import React, {Component} from 'react';
 import {BootstrapDataTable, Column} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from "react-admin-base-falcon";
+import {Breadcrumb} from "react-admin-base-tabler";
 import {Card, CardBody, Table} from "reactstrap";
 import {Link} from "react-router-dom";
 
@@ -35,7 +35,7 @@ export default class Posters extends Component {
             <Card>
                 <CardBody>
                     <BootstrapDataTable
-                        url="/api/submission?page=1&itemPerPage=-1&query=&sort=id&desc=false&posters=1&year=2023&presentation=1"
+                        url="/submission?page=1&itemPerPage=-1&query=&sort=id&desc=false&posters=1&year=2023&presentation=1"
                         {...this.props}>
                         <thead>
                         <tr>

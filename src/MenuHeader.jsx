@@ -1,6 +1,6 @@
 import {useCallback, useState} from 'react';
 import {useAuth} from "react-admin-base";
-import {Header} from 'react-admin-base-falcon';
+import {Header} from 'react-admin-base-tabler';
 import {Dropdown, DropdownItem, DropdownMenu, DropdownToggle} from "reactstrap";
 import {useUser} from "./components/UserProvider";
 
@@ -15,7 +15,7 @@ function UserPart() {
 
     return <Dropdown isOpen={show} toggle={() => setShow(!show)}>
         <DropdownToggle nav caret>
-            Hello, <b>{user.name + " " + user.surname}</b>
+            Hello, <b>{[user.name, user.surname].filter(Boolean).join(' ')}</b>
         </DropdownToggle>
         <DropdownMenu end>
             <DropdownItem onClick={logout}>Logout</DropdownItem>

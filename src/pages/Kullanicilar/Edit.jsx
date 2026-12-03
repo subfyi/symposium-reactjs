@@ -13,7 +13,7 @@ class Edit extends Component {
         return (
             <CommonForm
                 name="Kullanıcılar"
-                url="/api/kullanicilar"
+                url="/kullanicilar"
                 id={this.props.match.params.id}
                 {...this.props}
             >

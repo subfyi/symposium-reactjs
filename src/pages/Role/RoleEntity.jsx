@@ -5,7 +5,7 @@ import {ModalEntityEditor, Validator} from 'react-admin-base-bootstrap';
 import {FormattedMessage} from 'react-intl';
 
 export default function RoleEntity({url, onReload, id}) {
-    const entity = useEntity('/api/roles', id, {});
+    const entity = useEntity('/roles', id, {});
     const [data, setData] = entity;
 
     if (!data) {

@@ -55,7 +55,7 @@ export default function Detay({value, onSave, onChange}) {
                                             row.isicerik = a;
                                         }}
                                     />
-                                </> : <div className="icerik-alani" dangerouslySetInnerHTML={{__html: row.isicerik}}/>}
+                                </> : <div className="icerik-alani" style={{whiteSpace: 'pre-wrap'}}>{row.isicerik}</div>}
                             </td>
                         </tr>
                     </>)

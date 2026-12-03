@@ -2,18 +2,20 @@ import React from 'react';
 import {CheckBox, EntityEditor, SingleFilePicker, Validator} from 'react-admin-base-bootstrap';
 import {Card, CardBody, Col, FormGroup, Input, Label} from "reactstrap";
 import {useEntity} from "react-admin-base";
-import {Breadcrumb} from "react-admin-base-falcon";
+import {Breadcrumb} from "react-admin-base-tabler";
 import {Navigate, useParams} from 'react-router-dom';
 import {useUser} from "../../components/UserProvider";
 import {ParameterSelect, UserSelect} from "../../components/Selects";
 import AuthorSelector from "./AuthorSelector";
+import Comments from './Comments';
 
 
 export default function PostEntity() {
     const {id} = useParams();
-    const entity = useEntity('/api/submission', id, {values: {}});
+    const entity = useEntity('/submission', id, {values: {}});
     const [data, setData] = entity;
     const user = useUser();
+    const locked = !!data.paper_approved && user.role < 8;
 
     return <Breadcrumb
         data={
@@ -30,7 +32,8 @@ export default function PostEntity() {
         }
     >
         {!id && data.id && <Navigate to={"/submission/" + data.id + "/edit"} replace/>}
-        <EntityEditor entity={entity}>
+        <div className={locked ? 'submission-locked' : ''}>
+        <EntityEditor entity={entity} disabled={locked}>
             <Card>
                 <CardBody>
                     {user.role >= 8 && <FormGroup row>
@@ -118,7 +121,7 @@ export default function PostEntity() {
                                         value: a
                                     }))}
                                     onChange={a => setData({pap_keyword: (a && a.map(b => b.value).join('|')) || ""})}
-                                    disabled={!(user.role >= 8)}
+                                    disabled={locked}
                                 />
                             </Validator>
                         </Col>
@@ -134,7 +137,7 @@ export default function PostEntity() {
                             >
                                 <ParameterSelect
                                     type="keywordcon"
-                                    disabled={!(user.role >= 8)}
+                                    disabled={locked}
                                     value={data.topic}
                                     onChange={a => setData({topic: a})}/>
                             </Validator>
@@ -149,7 +152,7 @@ export default function PostEntity() {
                                 <ParameterSelect
                                     type="uygulamacon"
                                     value={data.parampre}
-                                    disabled={!(user.role >= 8)}
+                                    disabled={locked}
                                     onChange={a => setData({parampre: a})}
                                 />
                             </Validator>
@@ -162,7 +165,7 @@ export default function PostEntity() {
                         <Col xs="12" md="9">
                             <SingleFilePicker
                                 accepts=".doc,.docx"
-                                disabled={!(user.role >= 8)}
+                                disabled={locked}
                                 value={data.abstract_dosya}
                                 onChange={a => setData({abstract_dosya: a})}
                             />
@@ -180,7 +183,7 @@ export default function PostEntity() {
                             >
                                 <SingleFilePicker
                                     accepts=".doc,.docx"
-                                    disabled={!(user.role >= 8)}
+                                    disabled={locked}
                                     value={data.full_paper_dosya}
                                     onChange={a => setData({full_paper_dosya: a})}
                                 />
@@ -199,7 +202,7 @@ export default function PostEntity() {
                             >
                                 <SingleFilePicker
                                     accepts=".pdf"
-                                    disabled={!(user.role >= 8)}
+                                    disabled={locked}
                                     value={data.poster_presentation_dosya}
                                     onChange={a => setData({poster_presentation_dosya: a})}
                                 />
@@ -229,7 +232,7 @@ export default function PostEntity() {
                                 <ParameterSelect
                                     type="birimcon"
                                     value={data.parampap}
-                                    disabled={!(user.role >= 8)}
+                                    disabled={locked}
                                     onChange={a => setData({parampap: a})}/>
                             </Validator>
                         </Col>
@@ -248,10 +251,13 @@ export default function PostEntity() {
             </Card>
             <Card>
                 <AuthorSelector
+                    disabled={locked}
                     value={data.authors}
                     onChange={a => setData({authors: a})}
                 />
             </Card>
         </EntityEditor>
+        </div>
+        {(id || data.id) && <Comments id={id || data.id}/>}
     </Breadcrumb>;
 }

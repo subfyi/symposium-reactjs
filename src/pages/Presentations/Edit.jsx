@@ -41,7 +41,7 @@ export default class EditPresentation extends Component {
                 noCard
                 noSave
                 key={this.props.match.params.id || 0}
-                url="/api/submission"
+                url="/submission"
                 id={this.props.match.params.id}
                 {...this.props}
             >

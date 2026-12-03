@@ -1,7 +1,7 @@
 import {Route, Routes} from "react-router-dom";
 import PostEntity from "./Edit";
 import {Actions, ActionsColumn, BootstrapDataTable, Column,} from "react-admin-base-bootstrap";
-import {Breadcrumb} from 'react-admin-base-falcon';
+import {Breadcrumb} from 'react-admin-base-tabler';
 import React from "react";
 
 export default function Posts() {
@@ -20,7 +20,7 @@ export default function Posts() {
             }
         >
             <BootstrapDataTable
-                url="/api/author"
+                url="/author"
                 add="/author/create">
                 <thead>
                 <tr>
@@ -38,7 +38,7 @@ export default function Posts() {
                         <td>{row.last_name}</td>
                         <Actions
                             edit={`/author/${row.email}/edit`}
-                            del={`/api/author/${row.email}`}
+                            del={`/author/${row.email}`}
                         />
                     </tr>
                 }

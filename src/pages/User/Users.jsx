@@ -1,5 +1,5 @@
 import {Actions, ActionsColumn, Column, CRUD, IdColumn} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from 'react-admin-base-falcon';
+import {Breadcrumb} from 'react-admin-base-tabler';
 import React from 'react';
 import UserEntity from "./UsersEntity";
 
@@ -15,7 +15,7 @@ export default function Users() {
             ]
         }
     >
-        <CRUD url="/api/user" Component={UserEntity}>
+        <CRUD url="/user" Component={UserEntity}>
             <thead>
             <tr>
                 <IdColumn/>

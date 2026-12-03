@@ -11,7 +11,7 @@ class Add extends Component {
                 nameKey="name"
                 nameSave="general.add_new"
 
-                url="/api/keywords"
+                url="/keywords"
                 redirect="/keywords"
                 id={this.props.match.params.id}
                 {...this.props}

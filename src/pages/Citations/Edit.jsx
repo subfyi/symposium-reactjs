@@ -10,7 +10,7 @@ class Add extends Component {
                 nameKey="name"
                 nameSave="general.add_new"
 
-                url="/api/citation"
+                url="/citation"
                 redirect="/citation"
                 id={this.props.match.params.id}
                 {...this.props}

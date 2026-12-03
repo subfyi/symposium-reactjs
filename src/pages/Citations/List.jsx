@@ -1,6 +1,6 @@
 import React, {Component} from 'react';
 import {Actions, ActionsColumn, BootstrapDataTable, Column, IdColumn} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from "react-admin-base-falcon";
+import {Breadcrumb} from "react-admin-base-tabler";
 import {Card, CardBody} from "reactstrap";
 
 export default class List extends Component {
@@ -14,7 +14,7 @@ export default class List extends Component {
             <Card>
                 <CardBody>
                     <BootstrapDataTable
-                        url="/api/citation"
+                        url="/citation"
                         add="/citation/create"
                         {...this.props}>
                         <thead>
@@ -35,7 +35,7 @@ export default class List extends Component {
                                 <td>{row.order}</td>
                                 <Actions
                                     edit={`/citation/${row.id}/edit`}
-                                    del={`/api/citation/${row.id}`}
+                                    del={`/citation/${row.id}`}
                                 />
                             </tr>
                         }

@@ -5,7 +5,7 @@ import {useUser} from "../../components/UserProvider";
 import {useEntity} from "react-admin-base";
 import {Redirect} from "react-router-dom";
 import {EntityEditor} from "react-admin-base-bootstrap";
-import {Breadcrumb} from "react-admin-base-falcon";
+import {Breadcrumb} from "react-admin-base-tabler";
 import AspectRatio from "react-aspect-ratio";
 import Detay from "./Detay";
 
@@ -22,7 +22,7 @@ function WatchSlug({match}) {
     const id = match.params.id;
 
     const user = useUser();
-    const entity = useEntity('/api/submission', id);
+    const entity = useEntity('/submission', id);
     const [data, setData, save] = entity;
 
     return <Breadcrumb
@@ -70,7 +70,7 @@ function WatchSlug({match}) {
                 </CardHeader>
 
                 <AspectRatio ratio="16/9" style={{width: '100%'}}>
-                    <iframe style={{width: '100%'}} frameBorder="0" src={`https://api.iseser.com/uploads/dosya/${data.poster_presentation_dosya.f_klasorismi +"/"+ data.poster_presentation_dosya.f_dosyaisimi}`} allowFullScreen/>
+                    <iframe style={{width: '100%'}} frameBorder="0" src={`${import.meta.env.VITE_ENDPOINT}/uploads/dosya/${data.poster_presentation_dosya.f_klasorismi +"/"+ data.poster_presentation_dosya.f_dosyaisimi}`} allowFullScreen/>
                 </AspectRatio>
 
             </Card>*/}

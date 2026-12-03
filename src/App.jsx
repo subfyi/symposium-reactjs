@@ -2,42 +2,37 @@ import './App.scss';
 
 
 import {App, Authorized, AuthProvider, ForgotPasswordRoute, LoginRoute, NotAuthorized, RegisterRoute} from 'react-admin-base';
-import {LanguageProvider} from 'react-admin-base-bootstrap';
-import {Login, MainLayout, Reset} from 'react-admin-base-falcon';
+import {Login, MainLayout, Reset, ThemeOptionProvider} from 'react-admin-base-tabler';
+import {BootstrapOptionsProvider} from 'react-admin-base-bootstrap';
 import MenuSidebar from "./MenuSidebar";
 import Router from "./Router";
 import MenuHeader from "./MenuHeader";
 import Footer from "./Footer";
-import {UserProvider} from "./components/UserProvider";
+import {UserProvider} from "./providers/UserProvider";
+import LanguageProvider from "./providers/LanguageProvider";
 import UploadConfig from './providers/UploadConfig';
 import Register from "./start/Register";
 import {BrowserRouter} from 'react-router-dom';
-
-
-const languages = {
-    en: {
-        icon: 'https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.4.3/flags/4x3/us.svg',
-        name: 'English',
-        messages: {}
-    }
-};
+import {apiEndpoint} from './config/api.mjs';
 
 function BaseApp() {
     return (
+        <div className="symposium-admin">
         <BrowserRouter basename={import.meta.env.BASE_URL || undefined}>
             <App
-                id={import.meta.env.VITE_ID}
-                name={import.meta.env.VITE_NAME}
-                endpoint={import.meta.env.VITE_ENDPOINT}
-                logo="/logo-light.png"
-                onlylogo="/logo.png"
+                id={import.meta.env.VITE_APP_ID || 'iseser'}
+                name={import.meta.env.VITE_APP_NAME || 'ISESER'}
+                endpoint={apiEndpoint}
+                logo={`${import.meta.env.BASE_URL}logo.png`}
             >
+                <ThemeOptionProvider noLoginBanner>
+                <BootstrapOptionsProvider noCloseModal>
                 <AuthProvider
-                    tokenEndpoint="/oauth/token"
-                    client_id="2"
-                    client_secret="JjPIsb7TNCf7ysEfs0JDhl5XXBgIVh6dMRLMCrb9"
+                    tokenEndpoint="/token"
+                    client_id={import.meta.env.VITE_CLIENT_ID || 'symposium-admin'}
+                    client_secret={import.meta.env.VITE_CLIENT_SECRET}
                 >
-                    <LanguageProvider defaultLanguage="en" languages={languages}>
+                    <LanguageProvider>
                         <NotAuthorized>
                             <LoginRoute>
                                 <Login/>
@@ -63,10 +58,12 @@ function BaseApp() {
                         </Authorized>
                     </LanguageProvider>
                 </AuthProvider>
+                </BootstrapOptionsProvider>
+                </ThemeOptionProvider>
             </App>
         </BrowserRouter>
+        </div>
     );
 }
 
 export default BaseApp;
-

@@ -21,6 +21,8 @@ import Languages from "./pages/Languages/List";
 import Publishers from "./pages/Publishers/List";
 
 import Subjects from "./pages/Subjects/List";
+import Notifications from './pages/Notifications';
+import CatalogPage from './pages/CatalogPage';
 
 export default function Router() {
     const user = useUser();
@@ -29,14 +31,18 @@ export default function Router() {
 
         {user.role >= 8 && <Route path="/user/*" element={<User/>}/>}
         <Route path="/profile" element={<Profile/>}/>
+        <Route path="/notifications" element={<Notifications/>}/>
 
-        {user.role >= 1 && <Route path="/submission/deleted" element={<SubmissionDeleted/>}/>}
+        {user.role >= 8 && <Route path="/submission/deleted" element={<SubmissionDeleted/>}/>}
         {user.role >= 1 && <Route path="/submission/*" element={<Submission/>}/>}
 
         {user.role >= 8 && <Route path="/author/*" element={<Author/>}/>}
         {user.role >= 8 && <Route path="/citation/*" element={<Citations/>}/>}
         {user.role >= 8 && <Route path="/keyword/*" element={<Keywords/>}/>}
-        {user.role >= 8 && <Route path="/language/*" element={<Languages/>}/>}
+        {user.role >= 8 && <Route path="/language/*" element={<CatalogPage/>}/>}
+        {user.role >= 8 && <Route path="/typepresentation" element={<CatalogPage endpoint="/typepresentation" title="Presentation Types"/>}/>}
+        {user.role >= 8 && <Route path="/typepublish" element={<CatalogPage endpoint="/typepublish" title="Publish Types"/>}/>}
+        {user.role >= 8 && <Route path="/typetopic" element={<CatalogPage endpoint="/typetopic" title="Topics"/>}/>}
         {user.role >= 8 && <Route path="/publisher/*" element={<Publishers/>}/>}
         {user.role >= 8 && <Route path="/subject/*" element={<Subjects/>}/>}
         {user.role >= 8 && <Route path="/roles/*" element={<RoleList/>}/>}

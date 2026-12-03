@@ -1,27 +1,54 @@
-@import '~prismjs/themes/prism.css';
+@import 'prismjs/themes/prism.css';
+
+.submission-locked > form > button[type='submit'] {
+  display: none;
+}
+
+.symposium-admin .alert-success,
+.symposium-admin .alert-danger {
+  color: var(--tblr-body-color);
+}
+
+[data-bs-theme='dark'] .symposium-admin .react-select-container .react-select__control,
+[data-bs-theme='dark'] .symposium-admin .react-select-container .react-select__menu {
+  background-color: var(--tblr-bg-surface) !important;
+  color: var(--tblr-body-color) !important;
+  border-color: var(--tblr-border-color) !important;
+}
+
+.symposium-admin .alert-success {
+  background-color: var(--tblr-success-lt);
+  border-color: color-mix(in srgb, var(--tblr-success) 35%, var(--tblr-border-color));
+}
+
+.symposium-admin .alert-danger {
+  background-color: var(--tblr-danger-lt);
+  border-color: color-mix(in srgb, var(--tblr-danger) 35%, var(--tblr-border-color));
+}
 
 .recharts-tooltip-wrapper {
   .custom-tooltip {
     width: 200px;
     margin: 0;
     line-height: 24px;
-    border: 1px solid #f5f5f5;
-    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--tblr-border-color);
+    background-color: var(--tblr-bg-surface);
+    color: var(--tblr-body-color);
     padding: 10px;
 
     .label {
       margin: 0;
-      color: #666;
+      color: var(--tblr-body-color);
       font-weight: 700;
     }
 
     .desc {
       margin: 0;
-      color: #999;
+      color: var(--tblr-secondary-color);
     }
 
     .intro {
-      border-top: 1px solid #f5f5f5;
+      border-top: 1px solid var(--tblr-border-color);
       margin: 0;
     }
   }
@@ -102,8 +129,8 @@ td .form-check {
 }
 
 .chat-active {
-  color: #495057;
-  background-color: #e9ecef;
+  color: var(--tblr-body-color);
+  background-color: var(--tblr-bg-surface-secondary);
 }
 
 
@@ -180,8 +207,6 @@ td .form-check {
 
 .brand-image {
   height: 40px;
-  -webkit-filter: invert(100%); /* safari 6.0 - 9.0 */
-  filter: invert(100%);
 }
 
 .ck-editor__editable_inline {
@@ -227,4 +252,84 @@ td .form-check {
   position: fixed;
   top: 50%;
   left: 0;
+}
+
+.symposium-admin {
+  min-height: 100dvh;
+  overflow-wrap: break-word;
+
+  .rab-tabler-sidebar-footer {
+    display: none;
+  }
+
+  .rab-tabler-brand-mark {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .rab-tabler-brand-mark img,
+  .rab-tabler-auth-logo {
+    object-fit: contain;
+  }
+
+  .rab-tabler-auth-logo {
+    height: 6rem;
+    max-width: 100%;
+  }
+
+  .rab-tabler-topbar .dropdown-toggle {
+    max-width: 100%;
+    white-space: normal;
+    text-align: end;
+  }
+
+  .rab-tabler-main .card,
+  .rab-tabler-main .card-body {
+    min-width: 0;
+  }
+
+  .symposium-author-table {
+    width: 100%;
+    max-width: 100%;
+
+    table {
+      min-width: 48rem;
+    }
+  }
+
+  .chat-message-left,
+  .chat-message-right {
+    max-width: 100%;
+  }
+
+  .card-chat-content,
+  .chat-content-body {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .card-chat-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: min(70dvh, 40rem);
+    overflow: hidden;
+  }
+
+  .chat-content-body {
+    flex: 1;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .symposium-admin .rab-tabler-auth-card .row > .col {
+    flex: 0 0 100%;
+  }
+
+  .symposium-admin footer .col-6 {
+    width: 100%;
+    text-align: start !important;
+  }
 }

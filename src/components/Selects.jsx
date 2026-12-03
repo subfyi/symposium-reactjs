@@ -7,7 +7,7 @@ export function AuthorSelect(props) {
         return { email };
     }, []);
 
-    return <ApiSelect url="/api/author" idKey="email" nameKey="email" onCreateOption={onCreateOption} {...props}>
+    return <ApiSelect url="/author" idKey="email" nameKey="email" onCreateOption={onCreateOption} {...props}>
         { row => row.__isNew__ ? <FormattedMessage
             id="CREATE_VALUE"
             values={{ text: <b>{row.email}</b> }}
@@ -18,31 +18,31 @@ export function AuthorSelect(props) {
 export function ParameterSelect(props) {
     const { ptur, type } = props;
 
-    return <ApiSelect url={`/api/parameters${(ptur && `-${ptur}`) || ''}/${type}`} nameKey="value" idKey="id" {...props} />;
+    return <ApiSelect url={`/parameters${(ptur && `-${ptur}`) || ''}/${type}`} nameKey="value" idKey="id" {...props} />;
 }
 
 export function LanguageSelect(props) {
-    return <ApiSelect {...props} url="/api/language" />;
+    return <ApiSelect {...props} url="/typelanguage" />;
 }
 
 export function JournalSelect(props) {
-    return <ApiSelect {...props} url="/api/journal" >
+    return <ApiSelect {...props} url="/journal" >
         { row => <>{row.slug}</> }
     </ApiSelect>;
 }
 
 export function AuthoritySelect(props) {
-    return <ApiSelect {...props} url="/api/roles" />;
+    return <ApiSelect {...props} url="/roles" />;
 }
 
 export function UserSelect(props) {
-    return <ApiSelect {...props} url={"/api/user"}>
+    return <ApiSelect {...props} url={"/user"}>
         { row => <>{ row.name } { row.surname }</> }
     </ApiSelect>;
 }
 
 export function YearSelect(props) {
-    return <ApiSelect {...props} idKey="title_year" url={"/api/submission/years"}>
+    return <ApiSelect {...props} idKey="title_year" url={"/submission/years"}>
         { row => +row.title_year || 'Empty' }
     </ApiSelect>;
 }

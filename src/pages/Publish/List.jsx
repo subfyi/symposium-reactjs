@@ -4,7 +4,7 @@ import GenelList from '../../components/GenelList';
 export default class List extends Component {
     render() {
         return <GenelList
-            url="/api/typepublish"
+            url="/typepublish"
             add="/typepublish/create"
             edit={id => `/typepublish/${id}/edit`}
             {...this.props}>

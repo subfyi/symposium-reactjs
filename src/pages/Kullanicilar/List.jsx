@@ -3,7 +3,7 @@ import GenelList from '../../components/GenelList';
 
 export default class List extends Component {
     render() {
-        return <GenelList url="/api/kullanicilar" edit={id => `/kullanicilar/${id}/edit`} add="/kullanicilar/create">
+        return <GenelList url="/kullanicilar" edit={id => `/kullanicilar/${id}/edit`} add="/kullanicilar/create">
             <>
                 <th sort="users.name">İsim</th>
                 <th sort="users.email">Mail</th>

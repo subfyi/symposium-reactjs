@@ -2,7 +2,7 @@ import React from 'react';
 import {Card, CardBody, Col, FormGroup, Input, Label} from "reactstrap";
 import {useEntity} from "react-admin-base";
 import {EntityEditor, Validator} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from "react-admin-base-falcon";
+import {Breadcrumb} from "react-admin-base-tabler";
 import {useUser} from "../../components/UserProvider";
 import {useParams} from "react-router-dom";
 
@@ -10,7 +10,7 @@ export default function PostEntity() {
     const {id} = useParams();
 
     const user = useUser();
-    const entity = useEntity('/api/author', id, {role: user.role});
+    const entity = useEntity('/author', id, {role: user.role});
     const [data, setData] = entity;
 
     return <>
@@ -32,7 +32,7 @@ export default function PostEntity() {
                         <Col md="3">
                             <Label htmlFor="text-input">Name</Label>
                         </Col>
-                        <Col xs="3" md="3">
+                        <Col xs="12" md="3">
                             <Validator
                                 name="name"
                                 type="required"
@@ -48,7 +48,7 @@ export default function PostEntity() {
                         <Col md="3">
                             <Label htmlFor="text-input">Surname</Label>
                         </Col>
-                        <Col xs="3" md="3">
+                        <Col xs="12" md="3">
                             <Validator
                                 name="surname"
                                 type="required"
@@ -64,7 +64,7 @@ export default function PostEntity() {
                         <Col md="3">
                             <Label htmlFor="text-input">E-Mail Address</Label>
                         </Col>
-                        <Col xs="3" md="3">
+                        <Col xs="12" md="3">
                             <Validator
                                 name="email"
                                 type="required"

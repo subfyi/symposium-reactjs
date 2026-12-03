@@ -1,208 +1,41 @@
-import React from 'react';
-import {Card, CardBody, Col, FormGroup, Input, Label} from "reactstrap";
-import {useEntity} from "react-admin-base";
-import {EntityEditor, Validator} from 'react-admin-base-bootstrap';
-import {Breadcrumb} from "react-admin-base-falcon";
-import {ParameterSelect} from "../../components/Selects";
+import {useState} from 'react';
+import {useAuth, useEntity} from 'react-admin-base';
+import {EntityEditor, LoadingButton} from 'react-admin-base-bootstrap';
+import {Breadcrumb} from 'react-admin-base-tabler';
+import {Alert, Card, CardBody, Form, FormGroup, Input, Label} from 'reactstrap';
+import ProfileFields from '../../components/ProfileFields';
 
-export default function Edit() {
-    const entity = useEntity('/api/user', 'me');
-    const [data, setData, loading, save] = entity;
+export default function Profile() {
+    const entity = useEntity('/user', 'me');
+    const [data, setData] = entity;
+    const [api] = useAuth();
+    const [passwords, setPasswords] = useState({current_password: '', new_password: ''});
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState(null);
+    const [changed, setChanged] = useState(false);
 
-    return <>
-        <Breadcrumb
-            title="Profile"
-            data={
-                [
-                    {
-                        href: '/profil',
-                        name: 'Profile'
-                    }
-                ]
-            }
-        />
-        <EntityEditor entity={entity}>
-            <Card>
-                <CardBody>
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="text-input">Name</Label>
-                        </Col>
-                        <Col xs="3" md="3">
-                            <Validator
-                                name="name"
-                                type="required"
-                            >
-                                <Input type="text" value={data.name}
-                                       onChange={a => setData({name: a.currentTarget.value})}/>
-                            </Validator>
-                        </Col>
-                        <Col md="3">
-                            <Label htmlFor="text-input">Surname</Label>
-                        </Col>
-                        <Col xs="3" md="3">
-                            <Validator
-                                name="surname"
-                                type="required"
-                            >
-                                <Input type="text" value={data.surname}
-                                       onChange={a => setData({surname: a.currentTarget.value})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-
-
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="text-input">E-Mail Address</Label>
-                        </Col>
-                        <Col xs="3" md="3">
-                            <Validator
-                                name="email"
-                                type="required"
-                            >
-                                <Input type="text" value={data.email}
-                                       onChange={a => setData({email: a.currentTarget.value})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="select">Title</Label>
-                        </Col>
-                        <Col xs="12" md="9">
-                            <Validator
-                                name="u_title"
-                                type="required"
-                            >
-                                <ParameterSelect
-                                    type="titlecon"
-                                    value={data.utitle}
-                                    onChange={a => setData({utitle: a})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="select">Type</Label>
-                        </Col>
-                        <Col xs="12" md="9">
-
-                            <Validator
-                                name="u_type"
-                                type="required"
-                            >
-                                <ParameterSelect
-                                    type="materialcon"
-                                    value={data.utype}
-                                    onChange={a => setData({utype: a})}
-                                />
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="select">Gender
-                            </Label>
-                        </Col>
-                        <Col xs="12" md="9">
-                            <Validator
-                                name="gender"
-                                type="required"
-                            >
-                                <ParameterSelect
-                                    type="gender"
-                                    value={data.ugender}
-                                    onChange={a => setData({ugender: a})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="text-input">Institution</Label>
-                        </Col>
-                        <Col xs="12" md="9">
-                            <Validator
-                                name="institution"
-                                type="required"
-                            >
-                                <Input type="text" value={data.institution}
-                                       onChange={a => setData({institution: a.currentTarget.value})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="text-input">Faculty</Label>
-                        </Col>
-                        <Col xs="12" md="9">
-                            <Validator
-                                name="faculty"
-                                type="required"
-                            >
-                                <Input type="text" value={data.faculty}
-                                       onChange={a => setData({faculty: a.currentTarget.value})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="text-input">Department</Label>
-                        </Col>
-                        <Col xs="12" md="9">
-                            <Validator
-                                name="department"
-                                type="required"
-                            >
-                                <Input type="text" value={data.department}
-                                       onChange={a => setData({department: a.currentTarget.value})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="text-input">Mobile / GSM </Label>
-                        </Col>
-                        <Col xs="12" md="9">
-                            <Validator
-                                name="iletisim"
-                                type="required"
-                            >
-                                <Input type="text" value={data.iletisim}
-                                       onChange={a => setData({iletisim: a.currentTarget.value})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="text-input">Password</Label>
-                        </Col>
-                        <Col xs="12" md="9">
-                            <Input type="password" value={data.password}
-                                   autocomplete="new-password"
-                                   onChange={a => setData({password: a.currentTarget.value})}/>
-                        </Col>
-                    </FormGroup>
-                    <FormGroup row>
-                        <Col md="3">
-                            <Label htmlFor="text-input">Address :</Label>
-                        </Col>
-                        <Col xs="12" md="9">
-                            <Validator
-                                name="address"
-                                type="required"
-                            >
-                                <Input type="text" value={data.address}
-                                       onChange={a => setData({address: a.currentTarget.value})}/>
-                            </Validator>
-                        </Col>
-                    </FormGroup>
-
-                </CardBody>
-            </Card>
-        </EntityEditor>
-    </>;
+    async function changePassword(event) {
+        event.preventDefault(); setBusy(true); setError(null); setChanged(false);
+        try {
+            await api.tokenized.post('/user/me/password', passwords);
+            setPasswords({current_password: '', new_password: ''}); setChanged(true);
+        } catch (e) { setError(e.message); } finally { setBusy(false); }
+    }
+    return <Breadcrumb title="Profile" data={[{href: '/profile', name: 'Profile'}]}>
+        <EntityEditor entity={entity}><Card><CardBody><ProfileFields data={data || {}} setData={setData}/></CardBody></Card></EntityEditor>
+        <section className="mt-4">
+            <h2 className="h3">Change Password</h2>
+            <Form onSubmit={changePassword}>
+                <FormGroup><Label htmlFor="current-password">Current password</Label>
+                    <Input id="current-password" type="password" autoComplete="current-password" required disabled={busy}
+                        value={passwords.current_password} onChange={e => setPasswords({...passwords, current_password: e.target.value})}/></FormGroup>
+                <FormGroup><Label htmlFor="new-password">New password</Label>
+                    <Input id="new-password" type="password" autoComplete="new-password" minLength={12} maxLength={256} required disabled={busy}
+                        value={passwords.new_password} onChange={e => setPasswords({...passwords, new_password: e.target.value})}/></FormGroup>
+                {error && <Alert color="danger">{error}</Alert>}
+                {changed && <Alert color="success">Password changed.</Alert>}
+                <LoadingButton type="submit" loading={busy} color="primary">Change Password</LoadingButton>
+            </Form>
+        </section>
+    </Breadcrumb>;
 }
